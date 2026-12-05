@@ -1,7 +1,9 @@
 import { Pedido } from '../models/Pedido.js';
 import { AppError } from '../utils/AppError.js';
 import { aCentavos, desdeCentavos } from '../utils/dinero.js';
-import { siguienteEstado } from '../utils/estados.js';
+import { ESTADOS_PENDIENTES, siguienteEstado } from '../utils/estados.js';
+
+const ORDEN_CRONOLOGICO = { fecha: 1, _id: 1 };
 
 export function calcularTotal(items) {
   const centavos = items.reduce(
@@ -32,4 +34,12 @@ export async function avanzarPedido(id) {
     throw new AppError(409, 'El pedido cambió mientras se procesaba. Volvé a intentarlo.');
   }
   return actualizado;
+}
+
+export function listarPendientes() {
+  return Pedido.find({ estado: { $in: ESTADOS_PENDIENTES } }).sort(ORDEN_CRONOLOGICO);
+}
+
+export function listarPedidos() {
+  return Pedido.find().sort(ORDEN_CRONOLOGICO);
 }
