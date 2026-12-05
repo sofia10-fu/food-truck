@@ -5,3 +5,7 @@ const responder = (res, data, status = 200) => res.status(status).json({ success
 export async function crear(req, res) {
   responder(res, await pedidoService.crearPedido(req.body), 201);
 }
+
+export async function avanzar(req, res) {
+  responder(res, await pedidoService.avanzarPedido(req.params.id));
+}

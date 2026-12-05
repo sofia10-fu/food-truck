@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import { AppError } from '../utils/AppError.js';
 import { aCentavos, tieneHastaDosDecimales } from '../utils/dinero.js';
 
@@ -40,5 +41,26 @@ export function validarCrearPedido(req, res, next) {
   if (!Number.isSafeInteger(centavos)) throw invalido('El importe del pedido es demasiado grande.');
 
   req.body = { cliente: cliente.trim(), items: limpios };
+  next();
+}
+
+export function validarId(req, res, next) {
+  if (!mongoose.isObjectIdOrHexString(req.params.id)) {
+    throw invalido('El identificador del pedido no es válido.');
+  }
+  next();
+}
+
+export function validarAvance(req, res, next) {
+  const tieneCuerpo =
+    Number(req.headers['content-length']) > 0 || 'transfer-encoding' in req.headers;
+  if (tieneCuerpo && !req.is('application/json')) {
+    throw invalido('El cuerpo de la solicitud debe ser JSON o estar vacío.');
+  }
+  const cuerpo = req.body ?? {};
+  const elementos = Array.isArray(cuerpo) ? cuerpo : [cuerpo];
+  if (elementos.some((elemento) => esObjeto(elemento) && Object.hasOwn(elemento, 'estado'))) {
+    throw invalido('No se permite enviar el campo estado.');
+  }
   next();
 }
