@@ -1,7 +1,7 @@
 import { ESTADOS } from '../utils/estados.js';
 import { formatearFecha, formatearImporte } from '../utils/formato.js';
 
-export default function PedidoCard({ pedido }) {
+export default function PedidoCard({ pedido, enviando, onAvanzar }) {
   const estado = ESTADOS[pedido.estado];
 
   return (
@@ -30,6 +30,17 @@ export default function PedidoCard({ pedido }) {
         <span>Total</span>
         <span>{formatearImporte(pedido.total)}</span>
       </p>
+      {estado.accion && (
+        <button
+          type="button"
+          disabled={enviando}
+          onClick={() => onAvanzar(pedido)}
+          aria-label={`${estado.accion}: pedido de ${pedido.cliente}`}
+          className="mt-3 w-full rounded-lg bg-stone-800 px-3 py-2 font-medium text-white hover:bg-stone-700 disabled:cursor-wait disabled:opacity-50"
+        >
+          {enviando ? 'Actualizando…' : estado.accion}
+        </button>
+      )}
     </article>
   );
 }

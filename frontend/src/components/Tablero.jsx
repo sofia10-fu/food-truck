@@ -1,7 +1,7 @@
 import { ESTADOS } from '../utils/estados.js';
 import ListaPedidos from './ListaPedidos.jsx';
 
-export default function Tablero({ pedidos }) {
+export default function Tablero({ pedidos, enviando, onAvanzar }) {
   return (
     <div className="grid items-start gap-4 md:grid-cols-2 xl:grid-cols-4">
       {Object.entries(ESTADOS).map(([id, estado]) => {
@@ -12,7 +12,7 @@ export default function Tablero({ pedidos }) {
               {estado.columna}
               <span className={`rounded-full px-2 text-sm ${estado.insignia}`}>{deColumna.length}</span>
             </h2>
-            <ListaPedidos pedidos={deColumna} vacio="Sin pedidos" />
+            <ListaPedidos pedidos={deColumna} vacio="Sin pedidos" enviando={enviando} onAvanzar={onAvanzar} />
           </section>
         );
       })}

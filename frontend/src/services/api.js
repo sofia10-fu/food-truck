@@ -27,3 +27,4 @@ async function solicitar(ruta, { method = 'GET', body } = {}) {
 export const listarPedidos = () => solicitar('');
 export const listarPendientes = () => solicitar('/pendientes');
 export const crearPedido = (pedido) => solicitar('', { method: 'POST', body: pedido });
+export const avanzarPedido = (id) => solicitar(`/${id}/avanzar`, { method: 'PATCH' });
