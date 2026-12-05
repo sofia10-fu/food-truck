@@ -8,7 +8,7 @@ Aplicación web para registrar los pedidos de un food truck y seguirlos en un ta
 - JavaScript con ES Modules.
 
 ## Requisitos previos
-- Node.js 22.12 o superior y npm.
+- Node.js 22 (22.12 o superior) y npm.
 - Una base de datos en MongoDB Atlas.
 
 ## Instalación
@@ -52,6 +52,39 @@ Si la contraseña tiene caracteres especiales, codificalos (`@` es `%40`).
 La aplicación queda en `http://localhost:5173`.
 
 Las pruebas usan una base temporal (mongodb-memory-server) y no tocan Atlas. La primera ejecución descarga MongoDB, de varios cientos de MB.
+
+## Despliegue en Vercel
+
+> **Solo demo:** la API es pública y no tiene autenticación. Usá únicamente datos ficticios.
+
+Se crean dos proyectos a partir del mismo repositorio, cambiando **Root Directory**. No hace falta `vercel.json`.
+
+### Variables del proyecto backend (Root Directory: `backend`)
+
+| Variable | Descripción | Formato de ejemplo |
+|---|---|---|
+| `MONGODB_URI` | Conexión a Atlas, con el nombre de la base | `mongodb+srv://<usuario>:<contraseña>@<cluster>.mongodb.net/<base>?retryWrites=true&w=majority` |
+| `CORS_ORIGIN` | Dirección pública del frontend, sin `/` final | `https://<proyecto-frontend>.vercel.app` |
+
+`PORT` no se usa en Vercel.
+
+### Variables del proyecto frontend (Root Directory: `frontend`)
+
+| Variable | Descripción | Formato de ejemplo |
+|---|---|---|
+| `VITE_API_URL` | Dirección pública del backend, sin `/api`. Se aplica al compilar: si cambia, volvé a desplegar | `https://<proyecto-backend>.vercel.app` |
+
+### Pasos
+1. En Atlas, creá un usuario exclusivo para la demo, con contraseña larga y permisos solo sobre su base.
+2. En **Network Access**, autorizá `0.0.0.0/0`: Vercel no tiene IP de salida fijas por defecto. La base queda protegida solo por las credenciales.
+3. Creá el proyecto backend con `MONGODB_URI` y desplegalo.
+4. Creá el proyecto frontend con `VITE_API_URL` y desplegalo.
+5. Cargá `CORS_ORIGIN` en el backend y volvé a desplegarlo.
+6. Probá crear un pedido y avanzarlo desde la dirección pública.
+
+`CORS_ORIGIN` admite un solo origen: las vistas previas del frontend no pueden llamar a la API.
+
+Referencia: [Express en Vercel](https://vercel.com/docs/frameworks/backend/express).
 
 ## Estructura
 ```
