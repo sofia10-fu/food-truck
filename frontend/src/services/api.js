@@ -1,4 +1,4 @@
-const BASE_URL = import.meta.env.VITE_API_URL;
+const BASE_URL = import.meta.env.VITE_API_URL?.replace(/\/+$/, '');
 
 async function solicitar(ruta, { method = 'GET', body } = {}) {
   if (!BASE_URL) throw new Error('Falta configurar VITE_API_URL.');
