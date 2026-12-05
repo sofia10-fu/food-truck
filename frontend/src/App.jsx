@@ -1,3 +1,5 @@
+import TableroPage from './pages/TableroPage.jsx';
+
 export default function App() {
-  return <h1>Food Truck</h1>;
+  return <TableroPage />;
 }
