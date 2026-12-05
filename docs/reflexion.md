@@ -1,6 +1,6 @@
 # Reflexión
 
-## 1. ¿Qué decisiones tomé vos y cuáles tomó Claude?
+## 1. ¿Qué decisiones tomaste vos y cuáles tomó Claude?
 Yo definí el proyecto y su especificación, decidí trabajar con Trello y MongoDB Atlas,
 dejé fuera Postman y Newman, pedí vincular GitHub y exigí commits atómicos.
 Claude propuso el plan por etapas, las historias de usuario y las decisiones técnicas:
