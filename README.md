@@ -123,6 +123,7 @@ No se puede retroceder, saltear estados ni avanzar un pedido entregado.
 - El avance usa una actualización atómica condicionada al estado actual.
 
 ## API
+Referencia completa: [docs/api.md](docs/api.md).
 Éxito: `{ "success": true, "data": ... }`. Error: `{ "success": false, "message": "..." }`.
 
 ### POST /api/pedidos
