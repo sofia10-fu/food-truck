@@ -17,3 +17,4 @@ Desarrollo asistido con Claude Code. Los textos entre comillas son los escritos 
 | 9 | Conexión | "avacemos con el procto, chequea el punto 1 y guiame como avanzar" | Prueba de conexión con Atlas y guía de uso | Indicar el nombre de la base en la cadena |
 | 10 | Repositorio | "vincula el proyecto con el repositorio" | Vínculo con GitHub y primera subida | No subir enlaces de invitación ni credenciales |
 | 11 | Historial | "creo que tendría que haber sido commit atómico para que se tenga en cuenta sobre el historial de cómo se fue creando la aplicación" | Historial rehecho en commits atómicos y este registro | Los commits son una reconstrucción posterior a partir del código final |
+| 12 | Despliegue | "Quiero publicar este proyecto en Vercel como dos proyectos separados del mismo repositorio" | Backend y frontend preparados para Vercel y guía de despliegue | Rama `chore/deploy-vercel`, sin push a `main` ni cambios en la lógica de negocio |
