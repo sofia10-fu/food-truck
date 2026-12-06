@@ -23,5 +23,10 @@
 - El total del formulario es estimado; manda el del backend.
 - Fechas en la zona horaria local.
 
+## Pruebas
+- Vitest y Testing Library en `tests/`, con `npm test`.
+- Buscar elementos por rol y texto, como los ve la persona usuaria.
+- La página se prueba reemplazando `src/services/api.js`: sin llamadas reales.
+
 ## Otros
 - Solo variables `VITE_`; nada secreto.
