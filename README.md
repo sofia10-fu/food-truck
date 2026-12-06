@@ -2,9 +2,17 @@
 
 Aplicación web para registrar los pedidos de un food truck y seguirlos en un tablero Kanban hasta su entrega. Las reglas de negocio se garantizan en el backend.
 
+**Opción elegida:** C · Pedidos de un food truck (módulo integrador).
+
+| | Enlace |
+|---|---|
+| Aplicación (frontend) | https://food-truck-a5u6.vercel.app |
+| API (backend) | https://food-truck-orpin-nu.vercel.app/api/pedidos |
+| Tablero de Trello | https://trello.com/b/9aE18Eh1 |
+
 ## Tecnologías
 - Backend: Node.js, Express, MongoDB (Mongoose), Jest, Supertest, ESLint.
-- Frontend: React, Vite, Tailwind CSS, Fetch API.
+- Frontend: React, Vite, Tailwind CSS, Fetch API, Vitest, Testing Library.
 - JavaScript con ES Modules.
 
 ## Requisitos previos
@@ -46,12 +54,14 @@ Si la contraseña tiene caracteres especiales, codificalos (`@` es `%40`).
 | Frontend en desarrollo | `frontend` | `npm run dev` |
 | Compilar frontend | `frontend` | `npm run build` |
 | Ver la compilación | `frontend` | `npm run preview` |
-| Pruebas | `backend` | `npm test` |
+| Pruebas | cada carpeta | `npm test` |
 | ESLint | cada carpeta | `npm run lint` |
 
 La aplicación queda en `http://localhost:5173`.
 
-Las pruebas usan una base temporal (mongodb-memory-server) y no tocan Atlas. La primera ejecución descarga MongoDB, de varios cientos de MB.
+## Pruebas
+- **Backend** (Jest y Supertest): unitarias y de integración de los endpoints, con sus casos borde. Usan una base temporal (mongodb-memory-server) y no tocan Atlas. La primera ejecución descarga MongoDB, de varios cientos de MB.
+- **Frontend** (Vitest y Testing Library): componentes y página del tablero, con los estados de carga, vacío y error. Reemplazan la capa de servicios, así que no necesitan la API.
 
 ## Despliegue en Vercel
 
@@ -121,6 +131,13 @@ No se puede retroceder, saltear estados ni avanzar un pedido entregado.
 - El precio es un número mayor o igual a cero, con hasta dos decimales.
 - El total se calcula en centavos; se ignoran el total, el estado y la fecha enviados al crear.
 - El avance usa una actualización atómica condicionada al estado actual.
+
+## Documentación y uso de la IA
+- [docs/api.md](docs/api.md): referencia de la API.
+- [docs/user-stories.md](docs/user-stories.md): historias de usuario (en Trello manda el tablero).
+- [CLAUDE.md](CLAUDE.md): reglas que siguió Claude Code durante el desarrollo.
+- [docs/prompts.md](docs/prompts.md): prompts principales, en orden.
+- [docs/reflexion.md](docs/reflexion.md): reflexión sobre el desarrollo con IA.
 
 ## API
 Referencia completa: [docs/api.md](docs/api.md).
